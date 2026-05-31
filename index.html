@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amambaí F.C. — Bolão Copa do Mundo 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:       #1a7a2e;
+      --green-dark:  #0e1a10;
+      --green-mid:   #153d1e;
+      --gold:        #c8922a;
+      --gold-light:  #e8b84b;
+      --gold-dim:    rgba(200,146,42,0.15);
+      --text:        #f0f0e8;
+      --text-muted:  rgba(240,240,232,0.55);
+      --surface:     rgba(255,255,255,0.04);
+      --border:      rgba(200,146,42,0.2);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--green-dark);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,122,46,0.6) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(200,146,42,0.12) 0%, transparent 60%);
+    }
+    .hero-badge {
+      position: relative;
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      background: var(--gold-dim);
+    }
+    .hero-escudo {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 28px;
+      background: var(--green-mid);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      box-shadow: 0 0 40px rgba(200,146,42,0.3);
+    }
+    .hero h1 {
+      position: relative;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 10vw, 100px);
+      line-height: 0.9;
+      letter-spacing: 4px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .hero h1 span {
+      display: block;
+      color: var(--gold);
+      font-size: clamp(28px, 5vw, 52px);
+      letter-spacing: 8px;
+    }
+    .hero-sub {
+      position: relative;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+    .hero-btns {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      background: var(--gold);
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-secondary {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 14px 32px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-muted);
+      font-size: 20px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── SECTION ── */
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 6vw, 54px);
+      letter-spacing: 3px;
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    /* ── PRIZE CARDS ── */
+    .prize-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 480px) { .prize-grid { grid-template-columns: 1fr; } }
+    .prize-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .prize-pct { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--gold); line-height: 1; }
+    .prize-name { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 1px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── COMP CARD ── */
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .comp-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .comp-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 80px;
+      color: rgba(200,146,42,0.07);
+      position: absolute;
+      top: 12px; right: 20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .comp-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .comp-icon {
+      width: 44px; height: 44px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .comp-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; line-height: 1; }
+    .comp-pct { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: var(--gold); letter-spacing: 1px; }
+    .comp-body p { color: var(--text-muted); font-size: 15px; margin-bottom: 14px; line-height: 1.7; }
+    .comp-body p:last-child { margin-bottom: 0; }
+
+    /* ── TABLES ── */
+    .pts-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+    .pts-table th {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pts-table th:last-child { text-align: right; }
+    .pts-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-muted); }
+    .pts-table td:last-child {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: var(--gold);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .pts-table td strong { color: var(--text); font-weight: 500; }
+    .badge-x2 {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ── RULES LIST ── */
+    .rules-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+    .rules-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+    .rules-list li::before { content: '—'; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+    /* ── TIEBREAK ── */
+    .tiebreak { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .tiebreak-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    .tiebreak-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--gold); line-height: 1; width: 24px; flex-shrink: 0; }
+    .tiebreak-text { font-size: 14px; color: var(--text-muted); }
+
+    /* ── DACOPA CTA ── */
+    .dacopa-box {
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .dacopa-box-text { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; color: var(--text-muted); }
+    .dacopa-box-text strong { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 2px; margin-bottom: 4px; }
+
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 20px 0; }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; }
+    footer p { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 1px; color: var(--text-muted); }
+    footer strong { color: var(--gold); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Meier · Rio de Janeiro · 1993</div>
+    <div class="hero-escudo">🏆</div>
+    <h1>Amambaí F.C.<span>Bolão</span></h1>
+    <p class="hero-sub">Copa do Mundo 2026 · EUA · México · Canadá</p>
+    <div class="hero-btns">
+      <a href="#regulamento" class="btn-primary">Ver Regulamento</a>
+      <a href="https://www.dacopa.com/b/C7BT6MTV" target="_blank" class="btn-secondary">Entrar no Bolão</a>
+    </div>
+    <div class="scroll-hint">▼</div>
+  </div>
+
+  <div id="regulamento">
+
+    <!-- VISÃO GERAL -->
+    <section>
+      <div class="container">
+        <p class="section-label">Visão Geral</p>
+        <h2 class="section-title">Como Funciona</h2>
+        <p style="color:var(--text-muted);font-size:16px;margin-bottom:32px;line-height:1.8;">
+          O bolão tem <strong style="color:var(--text)">três competições independentes</strong> acontecendo ao mesmo tempo.
+          Cada participante compete nas três e pode vencer mais de uma.
+          Os prêmios são distribuídos separadamente.
+        </p>
+        <div class="prize-grid">
+          <div class="prize-card">
+            <div class="prize-pct">50%</div>
+            <div class="prize-name">Bolão de Placares</div>
+          </div>
+          <div class="prize-card">
+            <div class="prize-pct">30%</div>
+            <div class="prize-name">Trader da Copa</div>
+          </div>
+          <div class="prize-card">
+            <div class="prize-pct">20%</div>
+            <div class="prize-name">Rei dos Artilheiros</div>
+          </div>
+        </div>
+        <p style="color:var(--text-muted);font-size:13px;">O valor da inscrição será definido conforme o número de participantes confirmados.</p>
+      </div>
+    </section>
+
+    <!-- COMP 1 — DACOPA -->
+    <section>
+      <div class="container">
+        <p class="section-label">Competição 1 · via app Dacopa</p>
+        <h2 class="section-title">Bolão de Placares</h2>
+        <div class="comp-card">
+          <div class="comp-number">1</div>
+          <div class="comp-header">
+            <div class="comp-icon">⚽</div>
+            <div>
+              <div class="comp-title">Bolão de Placares</div>
+              <div class="comp-pct">50% do prêmio · gerenciado pelo app Dacopa</div>
+            </div>
+          </div>
+          <div class="comp-body">
+            <p>Antes de cada jogo, você palpita o placar. Os palpites ficam <strong style="color:var(--text)">ocultos até o apito inicial</strong> — ninguém copia ninguém. O sistema bloqueia automaticamente quando o jogo começa.</p>
+            <p>A pontuação tem <strong style="color:var(--text)">6 níveis</strong> de precisão — quanto mais perto do placar real, mais pontos:</p>
+
+            <table class="pts-table">
+              <thead>
+                <tr><th>Acerto</th><th style="text-align:right">Fase de Grupos</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Placar exato</strong></td><td>25 pts</td></tr>
+                <tr><td>Vencedor + gols do vencedor</td><td>18 pts</td></tr>
+                <tr><td>Vencedor + diferença de gols</td><td>15 pts</td></tr>
+                <tr><td>Vencedor + gols do perdedor</td><td>12 pts</td></tr>
+                <tr><td>Apenas o vencedor (ou empate)</td><td>10 pts</td></tr>
+                <tr><td>Errou tudo</td><td>0 pts</td></tr>
+              </tbody>
+            </table>
+
+            <p style="margin-top:4px;">No mata-mata (oitavas em diante), <strong style="color:var(--text)">todos os pontos dobram</strong> <span class="badge-x2">×2</span>. Placar exato na final vale 50 pts.</p>
+
+            <div class="divider"></div>
+            <ul class="rules-list">
+              <li>Vale o placar dos <strong style="color:var(--text)">90 minutos regulamentares</strong>. Prorrogação e pênaltis não contam para o palpite.</li>
+              <li>Pode alterar o palpite quantas vezes quiser até o apito.</li>
+              <li>Jogo não palpitado = 0 pontos, sem penalidade.</li>
+            </ul>
+
+            <div class="dacopa-box">
+              <div class="dacopa-box-text">
+                <strong>Entrar no Bolão Amambaí</strong>
+                Baixe o app Dacopa e entre pelo link abaixo
+              </div>
+              <a href="https://www.dacopa.com/b/C7BT6MTV" target="_blank" class="btn-primary">Entrar agora</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMP 2 — TRADER -->
+    <section>
+      <div class="container">
+        <p class="section-label">Competição 2</p>
+        <h2 class="section-title">Trader da Copa</h2>
+        <div class="comp-card">
+          <div class="comp-number">2</div>
+          <div class="comp-header">
+            <div class="comp-icon">📈</div>
+            <div>
+              <div class="comp-title">Trader da Copa</div>
+              <div class="comp-pct">30% do prêmio</div>
+            </div>
+          </div>
+          <div class="comp-body">
+            <p>Antes da Copa começar, você <strong style="color:var(--text)">escolhe 1 seleção</strong> como sua aposta principal. O sistema sorteia automaticamente mais <strong style="color:var(--text)">3 seleções</strong> — uma de cada bloco do chaveamento. Total: <strong style="color:var(--gold)">4 seleções por participante.</strong></p>
+            <p>Suas seleções pontuam ao longo de toda a Copa pelo modelo do Brasileirão:</p>
+
+            <table class="pts-table">
+              <thead><tr><th>Resultado</th><th style="text-align:right">Pontos</th></tr></thead>
+              <tbody>
+                <tr><td>Vitória nos 90 minutos</td><td>3 pts</td></tr>
+                <tr><td>Empate (qualquer fase)</td><td>1 pt</td></tr>
+                <tr><td>Derrota</td><td>0 pts</td></tr>
+              </tbody>
+            </table>
+
+            <div class="divider"></div>
+            <ul class="rules-list">
+              <li>Os pontos das 4 seleções são somados ao longo de toda a Copa.</li>
+              <li>Seleção eliminada para de pontuar, mas os pontos acumulados permanecem.</li>
+              <li>Escolhas congeladas após o fechamento das inscrições.</li>
+              <li>Restrição: não é possível escolher uma seleção do mesmo grupo que outra já na sua carteira.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMP 3 — ARTILHEIROS -->
+    <section>
+      <div class="container">
+        <p class="section-label">Competição 3</p>
+        <h2 class="section-title">Rei dos Artilheiros</h2>
+        <div class="comp-card">
+          <div class="comp-number">3</div>
+          <div class="comp-header">
+            <div class="comp-icon">👑</div>
+            <div>
+              <div class="comp-title">Rei dos Artilheiros</div>
+              <div class="comp-pct">20% do prêmio</div>
+            </div>
+          </div>
+          <div class="comp-body">
+            <p>Antes da Copa começar, você <strong style="color:var(--text)">escolhe 4 jogadores</strong>. O sistema sorteia automaticamente mais <strong style="color:var(--text)">1 jogador coringa</strong>. Total: <strong style="color:var(--gold)">5 jogadores por participante.</strong></p>
+
+            <table class="pts-table">
+              <thead><tr><th>Situação</th><th style="text-align:right">Pontos</th></tr></thead>
+              <tbody>
+                <tr><td>Gol nos 90 min ou prorrogação</td><td>1 pt</td></tr>
+                <tr><td>Gol em disputa de pênaltis</td><td>0 pts</td></tr>
+                <tr><td>Gol contra</td><td>0 pts</td></tr>
+              </tbody>
+            </table>
+
+            <div class="divider"></div>
+            <ul class="rules-list">
+              <li>Participantes diferentes podem escolher os mesmos jogadores — sem exclusividade.</li>
+              <li>Máximo de 1 jogador por seleção na carteira.</li>
+              <li>Máximo de 1 jogador que não seja atacante ou meia ofensivo.</li>
+              <li>Escolhas congeladas após o fechamento das inscrições.</li>
+              <li>Jogador cuja seleção for eliminada para de pontuar, mas os gols marcados permanecem.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESEMPATE -->
+    <section>
+      <div class="container">
+        <p class="section-label">Critério de Desempate</p>
+        <h2 class="section-title">Em caso de empate</h2>
+        <p style="color:var(--text-muted);font-size:15px;margin-bottom:24px;">Se dois ou mais participantes terminarem empatados em qualquer competição, o desempate segue esta ordem:</p>
+        <div class="tiebreak">
+          <div class="tiebreak-item">
+            <div class="tiebreak-num">1</div>
+            <div class="tiebreak-text">Pontuação no Bolão de Placares</div>
+          </div>
+          <div class="tiebreak-item">
+            <div class="tiebreak-num">2</div>
+            <div class="tiebreak-text">Pontuação no Trader da Copa</div>
+          </div>
+          <div class="tiebreak-item">
+            <div class="tiebreak-num">3</div>
+            <div class="tiebreak-text">Pontuação no Rei dos Artilheiros</div>
+          </div>
+          <div class="tiebreak-item">
+            <div class="tiebreak-num">4</div>
+            <div class="tiebreak-text">Prêmio dividido igualmente entre os empatados</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p><strong>Amambaí F.C.</strong> · Praça Amambaí Futebol Clube · Meier, Rio de Janeiro · Desde 1993</p>
+    <p style="margin-top:8px;">Copa do Mundo 2026 · 11 de junho — 19 de julho</p>
+  </footer>
+
+</body>
+</html>
